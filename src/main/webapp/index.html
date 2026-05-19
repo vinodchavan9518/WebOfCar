@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VeloRent — Premium Car Rental</title>
+  <link rel="stylesheet" href="Style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <svg class="loader-ring" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="40" fill="none"
+        stroke="rgba(255,255,255,0.08)" stroke-width="4"/>
+      <circle cx="50" cy="50" r="40" fill="none"
+        stroke="#FF3D00" stroke-width="4"
+        stroke-dasharray="251" stroke-dashoffset="251"
+        class="loader-arc"/>
+    </svg>
+    <div class="loader-logo">VELO<span>RENT</span></div>
+  </div>
+</div>
+
+<!-- CURSOR -->
+<div class="c-dot" id="cDot"></div>
+<div class="c-ring" id="cRing"></div>
+<div class="noise"></div>
+
+<!-- NAVBAR -->
+<header id="header">
+  <nav class="nav">
+    <a href="#home" class="logo">VELO<span>RENT</span></a>
+    <ul class="nav-list" id="navList">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#fleet" class="nav-link">Fleet</a></li>
+      <li><a href="#process" class="nav-link">Process</a></li>
+      <li><a href="#reviews" class="nav-link">Reviews</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#register" class="btn-ghost">Sign Up</a>
+      <a href="#login" class="btn-fire">Login <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drawer" id="drawer">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#fleet">Fleet</a>
+    <a href="#process">Process</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    <a href="#register" class="d-reg">Sign Up</a>
+    <a href="#login" class="d-log">Login</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-track">
+    <div class="hero-badge-label"><span class="pulse-dot"></span>Premium Fleet Available Now</div>
+    <h1 class="hero-h1">
+      <span>FAST &amp; EASY WAY</span>
+      <span>TO RENT A <em>CAR</em></span>
+    </h1>
+    <p class="hero-p">India's most trusted premium car rental. 200+ vehicles, zero hidden fees, instant booking.</p>
+    <div class="hero-btns">
+      <a href="#fleet" class="btn-fire lg">Explore Fleet <i class="fas fa-chevron-right"></i></a>
+      <a href="#process" class="btn-outline lg"><i class="fas fa-play-circle"></i> How it Works</a>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><b class="count" data-to="200">0</b><sup>+</sup><small>Cars</small></div>
+      <div class="kpi-sep"></div>
+      <div class="kpi"><b class="count" data-to="15000">0</b><sup>+</sup><small>Clients</small></div>
+      <div class="kpi-sep"></div>
+      <div class="kpi"><b class="count" data-to="50">0</b><sup>+</sup><small>Cities</small></div>
+      <div class="kpi-sep"></div>
+      <div class="kpi"><b class="count" data-to="10">0</b><sup>+</sup><small>Years</small></div>
+    </div>
+  </div>
+  <div class="hero-vis">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <img class="hero-car" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=900&q=80" alt="Hero Car"
+      onerror="this.src='https://cdn.pixabay.com/photo/2016/04/01/12/16/car-1300629_1280.png'"/>
+    <div class="hero-tag">
+      <span>BMW M4 Competition</span>
+      <strong>₹2.25 crore <small>/day</small></strong>
+    </div>
+    <div class="hero-float-chip">
+      <i class="fas fa-shield-alt"></i>
+      <div><b>Fully Insured</b><small>All vehicles</small></div>
+    </div>
+  </div>
+  <a href="#search" class="scroll-btn"><i class="fas fa-angle-down"></i></a>
+</section>
+
+<!-- SEARCH -->
+<section id="search" class="search-sec">
+  <div class="sb-wrap">
+    <h3>Find Your Perfect Ride</h3>
+    <form class="sb-form" id="searchForm">
+      <div class="sb-f">
+        <label><i class="fas fa-map-marker-alt"></i> Pickup City</label>
+        <select><option>Mumbai</option><option>Pune</option><option>Hyderabad</option><option>Delhi</option><option>Bangalore</option></select>
+      </div>
+      <div class="sb-f">
+        <label><i class="fas fa-calendar"></i> Pickup Date</label>
+        <input type="date" id="sbPickup"/>
+      </div>
+      <div class="sb-f">
+        <label><i class="fas fa-calendar-check"></i> Return Date</label>
+        <input type="date" id="sbReturn"/>
+      </div>
+      <div class="sb-f">
+        <label><i class="fas fa-car"></i> Car Type</label>
+        <select><option>All Types</option><option>SUV</option><option>Sedan</option><option>Luxury</option><option>Electric</option></select>
+      </div>
+      <button class="btn-fire" type="submit"><i class="fas fa-search"></i> Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="wrap two-col">
+    <div class="about-img fade-up">
+      <div class="img-frame">
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=700&q=80" alt="About"
+          onerror="this.src='https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_1280.jpg'"/>
+        <div class="chip chip-a"><i class="fas fa-award"></i><div><b>ISO 9001</b><small>Certified</small></div></div>
+        <div class="chip chip-b"><b>10+</b><small>Years</small></div>
+      </div>
+    </div>
+    <div class="about-txt fade-up">
+      <div class="eyebrow">About VeloRent</div>
+      <h2 class="sec-h2">Why Thousands<br/>Choose <span>Us</span></h2>
+      <p class="sec-p">We deliver premium vehicles with transparent pricing and unmatched support across India.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="p-ico"><i class="fas fa-shield-alt"></i></div><div><b>Fully Insured</b><p>Comprehensive coverage on every rental.</p></div></div>
+        <div class="pillar"><div class="p-ico"><i class="fas fa-headset"></i></div><div><b>24/7 Support</b><p>Round-the-clock helpline and roadside aid.</p></div></div>
+        <div class="pillar"><div class="p-ico"><i class="fas fa-tags"></i></div><div><b>Zero Hidden Fees</b><p>Pay exactly what you see. No surprises.</p></div></div>
+        <div class="pillar"><div class="p-ico"><i class="fas fa-tools"></i></div><div><b>Fully Serviced</b><p>Every car checked before every rental.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLEET -->
+<section id="fleet" class="fleet">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <div class="eyebrow">Our Fleet</div>
+      <h2 class="sec-h2">Top Picks For You</h2>
+      <p class="sec-p">Handpicked premium vehicles for every occasion</p>
+    </div>
+    <div class="filters fade-up" id="filters">
+      <button class="pill active" data-f="all">All</button>
+      <button class="pill" data-f="suv">SUV</button>
+      <button class="pill" data-f="sedan">Sedan</button>
+      <button class="pill" data-f="luxury">Luxury</button>
+      <button class="pill" data-f="electric">Electric</button>
+    </div>
+    <div class="fleet-grid" id="fleetGrid">
+      <div class="cc fade-up" data-cat="luxury">
+        <div class="cc-ribbon">Popular</div>
+        <div class="cc-img"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80" alt="BMW"/><div class="cc-hover"><button onclick="openBook('BMW M4 Competition',4999)">Quick Book</button></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><h3>BMW M4 Competition</h3><span class="stars"><i class="fas fa-star"></i> 4.9</span></div>
+          <div class="cc-specs"><span><i class="fas fa-cog"></i>Auto</span><span><i class="fas fa-users"></i>5</span><span><i class="fas fa-gas-pump"></i>Petrol</span><span><i class="fas fa-tachometer-alt"></i>450hp</span></div>
+          <div class="cc-foot"><div class="price">₹2.250000000<span>/day</span></div><button class="btn-fire sm" onclick="openBook('BMW M4 Competition',4999)">Book Now</button></div>
+        </div>
+      </div>
+      <div class="cc fade-up" data-cat="suv">
+        <div class="cc-img"><img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80" alt="RR"/><div class="cc-hover"><button onclick="openBook('Range Rover Sport',6500)">Quick Book</button></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><h3>Range Rover Sport</h3><span class="stars"><i class="fas fa-star"></i> 4.8</span></div>
+          <div class="cc-specs"><span><i class="fas fa-cog"></i>Auto</span><span><i class="fas fa-users"></i>7</span><span><i class="fas fa-gas-pump"></i>Diesel</span><span><i class="fas fa-tachometer-alt"></i>395hp</span></div>
+          <div class="cc-foot"><div class="price">₹4,250000000<span>/day</span></div><button class="btn-fire sm" onclick="openBook('Range Rover Sport',6500)">Book Now</button></div>
+        </div>
+      </div>
+      <div class="cc fade-up" data-cat="sedan">
+        <div class="cc-img"><img src="https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=600&q=80" alt="Merc"/><div class="cc-hover"><button onclick="openBook('Mercedes C-Class',5200)">Quick Book</button></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><h3>Mercedes C-Class</h3><span class="stars"><i class="fas fa-star"></i> 4.7</span></div>
+          <div class="cc-specs"><span><i class="fas fa-cog"></i>Auto</span><span><i class="fas fa-users"></i>5</span><span><i class="fas fa-gas-pump"></i>Petrol</span><span><i class="fas fa-tachometer-alt"></i>255hp</span></div>
+          <div class="cc-foot"><div class="price">₹44.450000<span>/day</span></div><button class="btn-fire sm" onclick="openBook('Mercedes C-Class',5200)">Book Now</button></div>
+        </div>
+      </div>
+      <div class="cc fade-up" data-cat="electric">
+        <div class="cc-ribbon new">New</div>
+        <div class="cc-img"><img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=80" alt="Tesla"/><div class="cc-hover"><button onclick="openBook('Tesla Model 3',3999)">Quick Book</button></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><h3>Tesla Model 3</h3><span class="stars"><i class="fas fa-star"></i> 5.0</span></div>
+          <div class="cc-specs"><span><i class="fas fa-cog"></i>Auto</span><span><i class="fas fa-users"></i>5</span><span><i class="fas fa-bolt"></i>Electric</span><span><i class="fas fa-tachometer-alt"></i>283hp</span></div>
+          <div class="cc-foot"><div class="price">₹9000000<span>/day</span></div><button class="btn-fire sm" onclick="openBook('Tesla Model 3',90000000)">Book Now</button></div>
+        </div>
+      </div>
+      <div class="cc fade-up" data-cat="suv">
+        <div class="cc-img"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="Audi"/><div class="cc-hover"><button onclick="openBook('Audi Q7',5800)">Quick Book</button></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><h3>Audi Q7</h3><span class="stars"><i class="fas fa-star"></i> 4.8</span></div>
+          <div class="cc-specs"><span><i class="fas fa-cog"></i>Auto</span><span><i class="fas fa-users"></i>7</span><span><i class="fas fa-gas-pump"></i>Diesel</span><span><i class="fas fa-tachometer-alt"></i>340hp</span></div>
+          <div class="cc-foot"><div class="price">₹86.300000<span>/day</span></div><button class="btn-fire sm" onclick="openBook('Audi Q7',86.3000000)">Book Now</button></div>
+        </div>
+      </div>
+      <div class="cc fade-up" data-cat="luxury">
+        <div class="cc-img"><img src="https://images.unsplash.com/photo-1563720223185-11003d516935?w=600&q=80" alt="Porsche"/><div class="cc-hover"><button onclick="openBook('Porsche Cayenne',8999)">Quick Book</button></div></div>
+        <div class="cc-body">
+          <div class="cc-row"><h3>Porsche Cayenne</h3><span class="stars"><i class="fas fa-star"></i> 4.9</span></div>
+          <div class="cc-specs"><span><i class="fas fa-cog"></i>Auto</span><span><i class="fas fa-users"></i>5</span><span><i class="fas fa-gas-pump"></i>Petrol</span><span><i class="fas fa-tachometer-alt"></i>670hp</span></div>
+          <div class="cc-foot"><div class="price">₹1.390000000<span>/day</span></div><button class="btn-fire sm" onclick="openBook('Porsche Cayenne',1.390000000)">Book Now</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="sec-head fade-up"><div class="eyebrow">Simple Steps</div><h2 class="sec-h2">How It Works</h2><p class="sec-p">Rent your dream car in under 2 minutes</p></div>
+    <div class="steps">
+      <div class="step fade-up"><div class="sn">01</div><div class="s-ico"><i class="fas fa-search"></i></div><h3>Choose a Car</h3><p>Browse our fleet and pick the perfect vehicle for your trip.</p></div>
+      <div class="step-line fade-up"></div>
+      <div class="step fade-up"><div class="sn">02</div><div class="s-ico"><i class="fas fa-calendar-alt"></i></div><h3>Book Online</h3><p>Select dates, enter details, confirm your booking instantly.</p></div>
+      <div class="step-line fade-up"></div>
+      <div class="step fade-up"><div class="sn">03</div><div class="s-ico"><i class="fas fa-key"></i></div><h3>Drive Away</h3><p>Pick up from our nearest hub and hit the road with confidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="sec-head fade-up"><div class="eyebrow">Testimonials</div><h2 class="sec-h2">What Customers Say</h2></div>
+    <div class="rv-grid">
+      <div class="rv fade-up"><div class="rv-q"><i class="fas fa-quote-left"></i></div><p>"Absolutely flawless experience! BMW M4 was pristine. Booking took 90 seconds. Best service I've used!"</p><div class="rv-meta"><div class="av">RK</div><div><b>Rahul Kulkarni</b><small>Mumbai</small></div><div class="rv-st">★★★★★</div></div></div>
+      <div class="rv fade-up"><div class="rv-q"><i class="fas fa-quote-left"></i></div><p>"Tesla Model 3 was a dream! Zero hidden charges, spotless car. Best rental in Hyderabad hands down!"</p><div class="rv-meta"><div class="av">PM</div><div><b>Priya Mehta</b><small>Hyderabad</small></div><div class="rv-st">★★★★★</div></div></div>
+      <div class="rv fade-up"><div class="rv-q"><i class="fas fa-quote-left"></i></div><p>"Range Rover for our Goa family trip — 7 of us, all comfortable. VeloRent made everything effortless!"</p><div class="rv-meta"><div class="av">VS</div><div><b>Vishal Sharma</b><small>Pune</small></div><div class="rv-st">★★★★½</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="auth-sec">
+  <div class="wrap">
+    <div class="auth-split">
+      <div class="auth-info fade-up">
+        <div class="eyebrow">Join Us</div>
+        <h2 class="sec-h2">Create Your<br/><span>Account</span></h2>
+        <p>Register and unlock instant booking, member rates, and 24/7 priority support.</p>
+        <ul class="perks">
+          <li><i class="fas fa-check-circle"></i>Instant booking confirmation</li>
+          <li><i class="fas fa-check-circle"></i>Member-only discounts</li>
+          <li><i class="fas fa-check-circle"></i>Priority roadside help</li>
+          <li><i class="fas fa-check-circle"></i>Loyalty reward points</li>
+        </ul>
+      </div>
+      <div class="auth-card fade-up">
+        <h3>Sign Up</h3>
+        <p class="a-hint">Fill the form to get started</p>
+        <form id="regForm" novalidate>
+          <div class="fg"><label>Full Name</label><div class="iw"><i class="fas fa-user"></i><input type="text" id="rName" placeholder="Vinodchavan"/></div><span class="fe" id="rNameE"></span></div>
+          <div class="fg"><label>Email</label><div class="iw"><i class="fas fa-envelope"></i><input type="email" id="rEmail" placeholder="vinod@email.com"/></div><span class="fe" id="rEmailE"></span></div>
+          <div class="fg"><label>Phone</label><div class="iw"><i class="fas fa-phone"></i><input type="tel" id="rPhone" placeholder="+91 98765 43210"/></div><span class="fe" id="rPhoneE"></span></div>
+          <div class="fg"><label>Password</label><div class="iw"><i class="fas fa-lock"></i><input type="password" id="rPass" placeholder="Min 8 characters"/><i class="fas fa-eye etog" onclick="tog('rPass',this)"></i></div><span class="fe" id="rPassE"></span></div>
+          <div class="fg"><label>Confirm Password</label><div class="iw"><i class="fas fa-lock"></i><input type="password" id="rConf" placeholder="Repeat password"/></div><span class="fe" id="rConfE"></span></div>
+          <button class="btn-fire full" type="submit">Create Account <i class="fas fa-arrow-right"></i></button>
+          <p class="sw">Already have an account? <a href="#login">Login here</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGIN -->
+<section id="login" class="auth-sec login-bg">
+  <div class="wrap">
+    <div class="auth-split rev">
+      <div class="auth-card fade-up">
+        <h3>Welcome Back</h3>
+        <p class="a-hint">Login to manage your rentals</p>
+        <form id="logForm" novalidate>
+          <div class="fg"><label>Email</label><div class="iw"><i class="fas fa-envelope"></i><input type="email" id="lEmail" placeholder="vishal@email.com"/></div><span class="fe" id="lEmailE"></span></div>
+          <div class="fg"><label>Password</label><div class="iw"><i class="fas fa-lock"></i><input type="password" id="lPass" placeholder="Your password"/><i class="fas fa-eye etog" onclick="tog('lPass',this)"></i></div><span class="fe" id="lPassE"></span></div>
+          <div class="rem-row"><label class="chk-l"><input type="checkbox"/> Remember me</label><a href="#" class="fgt">Forgot password?</a></div>
+          <button class="btn-fire full" type="submit">Login <i class="fas fa-sign-in-alt"></i></button>
+          <p class="sw">No account yet? <a href="#register">Register free</a></p>
+        </form>
+      </div>
+      <div class="auth-info fade-up">
+        <div class="eyebrow">Login</div>
+        <h2 class="sec-h2">Drive Your<br/><span>Dream</span></h2>
+        <p>Access bookings, unlock special offers and manage your entire journey from one dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-sec">
+  <div class="wrap">
+    <div class="sec-head fade-up"><div class="eyebrow">Get In Touch</div><h2 class="sec-h2">Contact Us</h2><p class="sec-p">We're always ready to help</p></div>
+    <div class="contact-grid">
+      <div class="c-details fade-up">
+        <div class="cd"><div class="cd-i"><i class="fas fa-map-marker-alt"></i></div><div><b>Head Office</b><p>D.No. 201-204, Ameerpet, Hyderabad - 16</p></div></div>
+        <div class="cd"><div class="cd-i"><i class="fas fa-phone-alt"></i></div><div><b>Phone</b><p>+91 81791 91999</p></div></div>
+        <div class="cd"><div class="cd-i"><i class="fas fa-envelope"></i></div><div><b>Email</b><p>vinodchavan@gmail.com</p></div></div>
+        <div class="cd"><div class="cd-i"><i class="fas fa-clock"></i></div><div><b>Hours</b><p>Mon–Sat: 8:00 AM – 8:00 PM</p></div></div>
+        <div class="c-soc"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+      </div>
+      <form id="cntForm" class="c-form fade-up" novalidate>
+        <div class="fg-row"><div class="fg"><label>Name</label><div class="iw"><i class="fas fa-user"></i><input type="text" id="cName" placeholder="Your full name"/></div></div><div class="fg"><label>Phone</label><div class="iw"><i class="fas fa-phone"></i><input type="tel" id="cPhone" placeholder="+91 98765 43210"/></div></div></div>
+        <div class="fg"><label>Email</label><div class="iw"><i class="fas fa-envelope"></i><input type="email" id="cEmail" placeholder="your@email.com"/></div></div>
+        <div class="fg"><label>Subject</label><div class="iw"><i class="fas fa-tag"></i><input type="text" id="cSub" placeholder="How can we help?"/></div></div>
+        <div class="fg"><label>Message</label><textarea id="cMsg" rows="4" placeholder="Write your message..."></textarea></div>
+        <button class="btn-fire full" type="submit">Send Message <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-inner fade-up">
+    <h2>Get Your Car Now</h2>
+    <p>Ready to hit the road? Book in 60 seconds.</p>
+    <form id="ctaForm" class="cta-form">
+      <input type="text" id="ctaName" placeholder="Your Name" required/>
+      <input type="tel" id="ctaPhone" placeholder="Phone Number" required/>
+      <select id="ctaCar"><option>BMW M4 Competition</option><option>Range Rover Sport</option><option>Mercedes C-Class</option><option>Tesla Model 3</option><option>Audi Q7</option><option>Porsche Cayenne</option></select>
+      <button class="btn-fire" type="submit">Book Now <i class="fas fa-arrow-right"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="f-grid">
+    <div class="f-brand">
+      <div class="f-logo">VELO<span>RENT</span></div>
+      <p>India's most trusted premium car rental. Serving 50+ cities since 2015.</p>
+      <div class="f-soc"><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-youtube"></i></a><a href="#"><i class="fab fa-linkedin"></i></a></div>
+    </div>
+    <div class="f-col"><h5>Quick Links</h5><ul><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#fleet">Fleet</a></li><li><a href="#process">How It Works</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="f-col"><h5>Fleet</h5><ul><li><a href="#fleet">Luxury Cars</a></li><li><a href="#fleet">SUVs</a></li><li><a href="#fleet">Sedans</a></li><li><a href="#fleet">Electric</a></li><li><a href="#fleet">Sports</a></li></ul></div>
+    <div class="f-col"><h5>Contact</h5><ul><li><i class="fas fa-map-marker-alt"></i> Ameerpet, Hyderabad</li><li><i class="fas fa-phone"></i> +91 81791 91999</li><li><i class="fas fa-envelope"></i> info@velorent.com</li><li><i class="fas fa-clock"></i> Mon–Sat: 8AM–8PM</li></ul></div>
+  </div>
+  <div class="f-bar"><p>© 2025 VeloRent. All rights reserved. | College Project — Vinod Chavan</p></div>
+</footer>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="bookModal">
+  <div class="modal">
+    <button class="mx" onclick="closeBook()"><i class="fas fa-times"></i></button>
+    <h3>Reserve Your Car</h3>
+    <p class="m-sub" id="mSub"></p>
+    <form id="bookForm" novalidate>
+      <div class="fg"><label>Full Name</label><div class="iw"><i class="fas fa-user"></i><input type="text" id="bName" placeholder="Your name"/></div></div>
+      <div class="fg"><label>Phone</label><div class="iw"><i class="fas fa-phone"></i><input type="tel" id="bPhone" placeholder="+91 98765 43210"/></div></div>
+      <div class="fg-row">
+        <div class="fg"><label>Pickup Date</label><input type="date" id="bFrom"/></div>
+        <div class="fg"><label>Return Date</label><input type="date" id="bTo"/></div>
+      </div>
+      <div class="total-chip" id="totalChip">Total: ₹ —</div>
+      <button class="btn-fire full" type="submit">Confirm Booking <i class="fas fa-check"></i></button>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="overlay" id="successModal">
+  <div class="modal s-modal">
+    <div class="s-ico"><i class="fas fa-check-circle"></i></div>
+    <h3>Booking Confirmed!</h3>
+    <p id="sMsg">Your ride is booked. We'll contact you shortly.</p>
+    <button class="btn-fire full" onclick="closeSuccess()">Back to Home</button>
+  </div>
+</div>
+
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
